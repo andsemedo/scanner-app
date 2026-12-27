@@ -1,25 +1,58 @@
 {
   "expo": {
-    "name": "scanner",
-    "slug": "scanner",
+    "name": "Scanner APP",
+    "slug": "scanner-app",
+    "scheme": "scannerapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.scannerapp.mobile",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
+      "package": "com.scannerapp.mobile",
+      "versionCode": 1,
+      "allowBackup": false,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B6E4F",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      "expo-router",
+      [
+        "react-native-document-scanner-plugin",
+        { "cameraPermission": "Scanner APP uses the camera to scan your documents." }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Scanner APP uses the camera to scan your documents.",
+          "photosPermission": "Scanner APP opens your photos so you can turn them into documents.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Scanner APP opens your photos so you can turn them into documents.",
+          "savePhotosPermission": "Scanner APP saves your scans as images in your photo gallery.",
+          "granularPermissions": ["photo"]
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }
