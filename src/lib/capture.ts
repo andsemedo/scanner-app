@@ -1,12 +1,20 @@
 import * as ImagePicker from 'expo-image-picker';
 import DocumentScanner from 'react-native-document-scanner-plugin';
 
+export type ScanMode = 'single' | 'batch';
+
 /**
  * Opens the phone's document scanner (Google ML Kit on Android, VisionKit on iPhone). It finds
- * the page edges, straightens the page and can scan several pages. Returns [] if cancelled.
+ * the page edges and straightens the page. Returns [] if cancelled.
+ *
+ * Single mode stops after one page on Android. VisionKit has no page limit, so on iPhone the
+ * person can still scan more, and every page they scan is kept.
  */
-export async function scanPages(): Promise<string[]> {
-  const { scannedImages } = await DocumentScanner.scanDocument({ croppedImageQuality: 95 });
+export async function scanPages(mode: ScanMode): Promise<string[]> {
+  const { scannedImages } = await DocumentScanner.scanDocument({
+    croppedImageQuality: 95,
+    ...(mode === 'single' && { maxNumDocuments: 1 }),
+  });
   return scannedImages ?? [];
 }
 

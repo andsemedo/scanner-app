@@ -3,6 +3,7 @@
 Scans paper documents with the phone camera and saves them as PDF or JPEG. Works on Android and iPhone. Scans stay on the phone.
 
 - Finds page edges, crops and straightens, with manual adjustment. Uses Google ML Kit on Android and VisionKit on iPhone, both on the phone itself.
+- Scan a single page or a batch into one document.
 - Several pages per document: add, reorder, rotate, delete.
 - Color, grayscale or black and white, per page or for all pages. The original scan is always kept.
 - Import existing photos, search and rename documents.

@@ -27,10 +27,11 @@ export default function DocumentsScreen() {
   const documents = useDocuments();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<ScannedDocument | null>(null);
+  const [choosingScan, setChoosingScan] = useState(false);
   const [renaming, setRenaming] = useState<ScannedDocument | null>(null);
   const { busy, run } = useTask();
 
-  const { scan, photos } = captureActions(run, async (uris) =>
+  const { scanChoices, photos } = captureActions(run, async (uris) =>
     openDocument(await createDocument(uris))
   );
 
@@ -80,8 +81,13 @@ export default function DocumentsScreen() {
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]}>
         <Button kind="secondary" label="Import photos" onPress={photos} />
-        <Button label="Scan" onPress={scan} />
+        <Button label="Scan" onPress={() => setChoosingScan(true)} />
       </View>
+      <Sheet
+        title="What are you scanning?"
+        actions={choosingScan ? scanChoices : null}
+        onClose={() => setChoosingScan(false)}
+      />
       <Sheet
         title={selected?.name ?? ''}
         actions={

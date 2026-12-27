@@ -36,7 +36,7 @@ function DocumentView({ doc }: { doc: ScannedDocument }) {
   const [sheet, setSheet] = useState<{ title: string; actions: SheetAction[] } | null>(null);
   const [renaming, setRenaming] = useState(false);
   const { busy, run } = useTask();
-  const { scan, photos } = captureActions(run, (uris) => addPages(doc.id, uris));
+  const { scanChoices, photos } = captureActions(run, (uris) => addPages(doc.id, uris));
   const count = doc.pages.length;
   const imageWord = count === 1 ? 'image' : 'images';
 
@@ -47,7 +47,7 @@ function DocumentView({ doc }: { doc: ScannedDocument }) {
     setSheet({
       title: 'Add pages',
       actions: [
-        { label: 'Scan with camera', onPress: scan },
+        ...scanChoices,
         { label: 'Import photos', onPress: photos },
       ],
     });
